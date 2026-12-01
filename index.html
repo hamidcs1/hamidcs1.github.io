@@ -1,0 +1,115 @@
+---
+layout: default
+title: Home
+---
+
+<!-- Hero Section with Lighter Band Background (#0f0f0f) -->
+<section class="hero-band">
+  <div class="container hero-grid">
+    <div class="hero-ascii-wrapper">
+      <pre class="hero-ascii" aria-label="ASCII portrait of hamidcs1">
+                                 ..............
+                              ....------------....
+                            ..-==oo##oooooooo===--..
+                           ..=oo#########oooo=====-...
+                         ..-=ooo##########ooo====oo-...
+                         .--=oo####@########oo===oo=-...
+                        ..--=o###@@########ooo===o#o=-..
+                        ...=oooo=====ooooo=--..--=o#o=-.
+                        ..-=o====-----===---------=oo=-..
+                      ..=o=======----====-.-------===----.
+                      ..=o===oo=======o#o=---=-====ooo==-.
+                      ..=oo==oo####oo=###o=-==oooooooo---.
+                        =oooooooooo=oo###oo=--====o##o=--.
+                        .-ooooooooo#oo===-----=====ooo=-..
+                         ..-=ooooooooo===---....-==o=-.
+                           ..-=o==-=======--------==-.
+                            ..-====ooo==-----------..
+                            ...----==o==-----------.
+                           .----....-----......----..
+                           -o-.-...............-----.
+                      ...-=oo---................--=#o==--....
+               ..--===o##@@@@o=--................-=###ooooo===---..
+         ..--=o#@@@@@@@@@@@@@#=----..............-=#@@oooooo#####@@@#o=..
+       .=o#@@@@@@@@@@@@@@@@@@#o-----...........--=o#@@##ooo#########@@@#o=.
+     .-#@@@@@@@@@@@@@@@@@@@#o#o=====--....-..--==oo#@@@#==oo###@####@@@@@@o-.
+    .=#@@@@@@@@@@@@@@@@@#o=-=ooooooo=====---======-==o##o#####@@@#######@@@#-.
+   .=#@@@@@@@@@@@@@@@##@###########ooo====ooo===--=====o#####@@@@##@#####@@@o-
+   .o@@@@@@@@@@@@@@@@##@@@@@@@@@#####oooo##o=-====oooo######@@###o######@@@##-
+  .-#@@@@@@@@@@@@@@@#@@@@@@@@@@@@@###oooo===ooooo####o#@@@####@@@#########@@@=.
+  -=#@@@@@@@@@@###@@#@@@@#@@@@@##@###===o####oo##@@@##@@@@####@@#@@@#######@@o..
+  -o#@###@@@######@@#@@@@@@@@@######o==o@@@######@@@@@@@@##@##@#o#@###@#####@#=.
+ .=@@@@@@#########@@#@@@@@@@@@@@@@@###@@@@@##@#######@@@@##@@##oo###@@@########-.
+.-o@@@@@@@########@@#@@@@@@@@@@@@@@@@@@@@@###@@@##@##@@@##@@@#ooo##@@#o#@@##@##o-
+.-o@@@@@@@@@@@@##o####@@@@@@@@@@@##@@@@@@###@@@@@@@@@@@####@@#oo###@##o#####@@#=-
+.=o#@@@##@@@@@@#oo###@@@@@@#@@@@@@@@@@@@##@@@###@@@@@@@@#####o=o#####@@@@@@####=.
+      </pre>
+    </div>
+
+    <div class="hero-intro">
+      <div class="hero-prompt">$ cat /etc/motd</div>
+      <h1 class="hero-title">Hamid // cs1</h1>
+      <p class="hero-bio">
+        Cybersecurity fresher working toward a SOC Analyst / Blue Team role. I attack practice targets, then build the detection that would catch me, and I write up the whole thing, including the parts that went wrong.
+      </p>
+      <div class="hero-tags">
+        <span class="badge">Blue Team / SOC</span>
+        <span class="badge">Wazuh SIEM</span>
+        <span class="badge">Log Analysis</span>
+        <span class="badge">Web App Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title"><span class="prompt-symbol">&gt;</span> Featured Projects</h2>
+    </div>
+
+    {% assign featured_projects = site.projects | where: "featured", true | sort: "date" | reverse %}
+    {% if featured_projects.size > 0 %}
+      <div class="projects-grid">
+        {% for project in featured_projects limit: 3 %}
+          {% assign thumb = project.thumbnail %}
+          <article class="project-card">
+            <a href="{{ project.url | relative_url }}" class="card-thumb-link" tabindex="-1" aria-hidden="true">
+              {% if thumb %}
+                <img src="{{ thumb | relative_url }}" alt="{{ project.title }}" class="project-thumb" loading="lazy">
+              {% else %}
+                <div class="project-thumb-placeholder" aria-hidden="true"><span class="thumb-prompt">&gt;_</span></div>
+              {% endif %}
+            </a>
+            <div class="card-body">
+              <header class="card-header">
+                <time class="card-date" datetime="{{ project.date | date_to_xmlschema }}">{{ project.date | date: "%Y-%m-%d" }}</time>
+              </header>
+              <h3 class="card-title">
+                <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+              </h3>
+              <p class="card-summary">{{ project.summary }}</p>
+              {% if project.tags and project.tags.size > 0 %}
+                <div class="tag-list">
+                  {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+                </div>
+              {% endif %}
+              <div class="card-footer">
+                <a href="{{ project.url | relative_url }}" class="card-link">Read write-up <span class="arrow">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-placeholder">// nothing here yet, first write-ups coming soon</p>
+    {% endif %}
+
+    <div class="all-projects-wrapper">
+      <a href="{{ '/projects/' | relative_url }}" class="all-projects-link">
+        All Projects <span class="nudge-arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

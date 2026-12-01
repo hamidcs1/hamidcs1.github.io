@@ -1,0 +1,918 @@
+/* Self-hosted Fira Code (no Google Fonts request, no font swap) */
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block; /* never show a different fallback font first, so nothing re-flows or stretches */
+  src: url('../fonts/fira-code-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block; /* never show a different fallback font first, so nothing re-flows or stretches */
+  src: url('../fonts/fira-code-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block; /* never show a different fallback font first, so nothing re-flows or stretches */
+  src: url('../fonts/fira-code-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block; /* never show a different fallback font first, so nothing re-flows or stretches */
+  src: url('../fonts/fira-code-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   HAMID0X1 - SECURITY PORTFOLIO THEME
+   Terminal / Hacker Aesthetic (Dark, Monospaced, High-Legibility)
+   ========================================================================== */
+
+:root {
+  /* Core Color Palette */
+  --bg-color: #000000;
+  --hero-bg: #0f0f0f;
+  --accent-color: #00ff41;
+  --text-color: #c9d8c9;
+
+  /* Supplemental UI Colors */
+  --text-muted: #7d967d;
+  --border-color: #1a2e1d;
+  --card-bg: #070c08;
+  --card-border: #142817;
+  --card-hover-border: #00ff41;
+  --code-bg: #09120a;
+  --code-border: #1c3620;
+  --selection-bg: #00ff41;
+  --selection-color: #000000;
+  --table-line: #1f4d28; /* thin deep-green table lines */
+  --art-line-height: 1.255; /* tune this one number if the ASCII art looks too tall or too wide */
+}
+
+/* Base Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Fira Code', monospace;
+  font-size: 16px;
+  line-height: 1.65;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fira Code', monospace;
+  color: var(--accent-color);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Code & Preformatted Text */
+code, pre, kbd, samp {
+  font-family: 'Fira Code', monospace;
+  font-variant-ligatures: none; /* Turn ligatures off inside code blocks so payloads show as typed */
+}
+
+code {
+  font-size: 0.9em;
+  background-color: var(--code-bg);
+  color: var(--accent-color);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  border: 1px solid var(--code-border);
+}
+
+pre {
+  background-color: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  max-width: 100%;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0;
+}
+
+/* Logo & Cursor */
+.logo {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+#logo-text {
+  display: inline-block;
+  min-height: 1.5rem;
+  line-height: 1.5rem;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+  display: inline-block;
+  color: var(--accent-color);
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Nav Links */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.nav-link.active::before {
+  content: '[';
+  color: var(--accent-color);
+  margin-right: 2px;
+}
+
+.nav-link.active::after {
+  content: ']';
+  color: var(--accent-color);
+  margin-left: 2px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hero-band {
+  background-color: var(--hero-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 3rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-ascii-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-ascii {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(6px, 1.05vw, 10.5px);
+  line-height: var(--art-line-height);
+  font-variant-ligatures: none;
+  font-kerning: none;
+  letter-spacing: 0;
+  font-synthesis: none;
+  color: var(--accent-color);
+  margin: 0;
+  white-space: pre;
+  user-select: none;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.hero-intro {
+  max-width: 600px;
+}
+
+.hero-prompt {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: 2.1rem;
+  color: var(--accent-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.hero-bio {
+  font-size: 1.05rem;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  background-color: rgba(0, 255, 65, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--accent-color);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Project Thumbnails & CSS Placeholder (Change 2)
+   ========================================================================== */
+
+.card-thumb-link {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.15rem;
+  text-decoration: none;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--code-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-thumb-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050a06;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.thumb-prompt {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a4d26; /* faint green */
+  letter-spacing: 0.1em;
+  transition: color 0.2s ease;
+}
+
+.project-card:hover .project-thumb,
+.project-card:hover .project-thumb-placeholder,
+.card-thumb-link:hover .project-thumb,
+.card-thumb-link:hover .project-thumb-placeholder,
+.project-row:hover .project-thumb,
+.project-row:hover .project-thumb-placeholder,
+.row-thumb-link:hover .project-thumb,
+.row-thumb-link:hover .project-thumb-placeholder {
+  border-color: var(--card-hover-border);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.15);
+}
+
+.project-card:hover .thumb-prompt,
+.project-row:hover .thumb-prompt {
+  color: #2b773c;
+}
+
+/* ==========================================================================
+   Featured Projects Section (Home Page)
+   ========================================================================== */
+
+.featured-section {
+  padding: 3.5rem 0 4rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.prompt-symbol {
+  color: var(--accent-color);
+  user-select: none;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: 0 4px 20px rgba(0, 255, 65, 0.08);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-header {
+  margin-bottom: 0.5rem;
+}
+
+.card-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+}
+
+.card-title a {
+  color: var(--accent-color);
+}
+
+.card-title a:hover {
+  text-decoration: underline;
+}
+
+.card-summary {
+  color: var(--text-color);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.card-footer {
+  margin-top: auto;
+}
+
+.card-link {
+  font-size: 0.88rem;
+  color: var(--accent-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.empty-placeholder {
+  font-family: 'Fira Code', monospace;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 2rem 0;
+  font-style: italic;
+}
+
+/* "All Projects →" link under featured cards */
+.all-projects-wrapper {
+  margin-top: 1.5rem;
+}
+
+.all-projects-link {
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.all-projects-link:hover {
+  text-decoration: underline;
+}
+
+.all-projects-link .nudge-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.all-projects-link:hover .nudge-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Projects Archive Page (/projects/)
+   ========================================================================== */
+
+.projects-page {
+  padding: 3rem 0;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.page-title {
+  font-size: 1.85rem;
+  color: var(--accent-color);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.page-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  align-items: center;
+  transition: border-color 0.2s ease;
+}
+
+.project-row:hover {
+  border-color: var(--card-hover-border);
+}
+
+.row-thumb-link {
+  display: block;
+  width: 160px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.row-thumb {
+  width: 160px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.row-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.row-date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.row-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.row-title a {
+  color: var(--accent-color);
+}
+
+.row-summary {
+  color: var(--text-color);
+  font-size: 0.92rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Single Project Page Layout (_layouts/project.html)
+   Max 75 characters wide, styled code blocks, images never overflow
+   ========================================================================== */
+
+.project-detail {
+  max-width: 75ch;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.project-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.project-tag {
+  color: var(--accent-color);
+  border: 1px solid var(--border-color);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+}
+
+.project-title {
+  font-size: 2.1rem;
+  color: var(--accent-color);
+  margin: 0 0 1rem 0;
+  line-height: 1.25;
+}
+
+.project-summary-lead {
+  font-size: 1.05rem;
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.project-content {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.project-content h2 {
+  font-size: 1.45rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.35rem;
+}
+
+.project-content h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.project-content ul,
+.project-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-content li {
+  margin-bottom: 0.35rem;
+}
+
+.project-content blockquote {
+  border-left: 3px solid var(--accent-color);
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  color: var(--text-color);
+  background-color: var(--card-bg);
+}
+
+.project-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin: 1.75rem 0;
+  background-color: var(--card-bg);
+}
+
+.project-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.back-link {
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   About & Contact Pages
+   ========================================================================== */
+
+.page-container {
+  max-width: 75ch;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.info-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.info-card-title {
+  color: var(--accent-color);
+  font-size: 1.05rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.contact-value {
+  color: var(--text-color);
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding: 2rem 0;
+  background-color: var(--bg-color);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.footer-inner a {
+  color: var(--text-muted);
+}
+
+.footer-inner a:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================================================
+   Mobile & Responsive Queries
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    text-align: left;
+  }
+
+  .hero-ascii-wrapper {
+    justify-content: flex-start;
+  }
+
+  .hero-ascii {
+    font-size: clamp(5.5px, 1.8vw, 8px);
+    line-height: var(--art-line-height);
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .row-thumb-link {
+    width: 100%;
+  }
+
+  .row-thumb {
+    width: 100%;
+  }
+
+  .header-inner {
+    padding: 0.85rem 0;
+  }
+
+  .site-nav {
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Project Tags & Repo Link
+   ========================================================================== */
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem 0;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+}
+
+.project-header .tag-list {
+  margin-top: 1.1rem;
+  margin-bottom: 0;
+}
+
+.repo-link-wrap {
+  margin: 1.1rem 0 0 0;
+}
+
+.repo-link {
+  font-size: 0.9rem;
+  color: var(--accent-color);
+}
+
+.repo-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Tables (thin deep-green grid lines)
+   ========================================================================== */
+
+.project-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.project-content table th,
+.project-content table td {
+  border: 1px solid var(--table-line);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.project-content table th {
+  background-color: rgba(0, 255, 65, 0.06);
+  color: var(--accent-color);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-content table tbody tr:nth-child(even) td {
+  background-color: rgba(0, 255, 65, 0.02);
+}

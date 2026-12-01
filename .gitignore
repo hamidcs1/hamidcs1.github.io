@@ -1,0 +1,9 @@
+# Jekyll build artifacts
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
+# Ruby Bundler
+.bundle/
+vendor/

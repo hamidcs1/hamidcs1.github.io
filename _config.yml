@@ -1,0 +1,32 @@
+title: "hamidcs1_"
+description: "Cybersecurity portfolio: SOC and Blue Team labs, detection engineering and web app security write-ups."
+author: "hamidcs1"
+email: "hamidcs1@proton.me"
+baseurl: ""
+url: "https://hamidcs1.github.io"
+
+# Collections configuration
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Markdown processor
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# Plugins supported natively on GitHub Pages
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Files to exclude from Jekyll generation
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - GUIDE.md
+  - vendor/
