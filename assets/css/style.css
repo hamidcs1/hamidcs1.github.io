@@ -275,7 +275,7 @@ pre code {
 
 .hero-ascii {
   font-family: 'Fira Code', monospace;
-  font-size: clamp(6px, 1.05vw, 10.5px);
+  font-size: clamp(3px, 0.525vw, 5.25px);
   line-height: var(--art-line-height);
   font-variant-ligatures: none;
   font-kerning: none;
