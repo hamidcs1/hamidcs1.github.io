@@ -257,7 +257,7 @@ pre code {
 .hero-band {
   background-color: var(--hero-bg);
   border-bottom: 1px solid var(--border-color);
-  padding: 3rem 0;
+  padding: 1rem 0;
 }
 
 .hero-grid {
@@ -292,6 +292,11 @@ pre code {
 
 .hero-intro {
   max-width: 600px;
+  margin-left: auto;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .hero-prompt {
@@ -396,7 +401,7 @@ pre code {
    ========================================================================== */
 
 .featured-section {
-  padding: 3.5rem 0 4rem;
+  padding: 1rem 0 4rem;
 }
 
 .section-header {
