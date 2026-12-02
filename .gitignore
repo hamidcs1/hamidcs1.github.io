@@ -7,3 +7,5 @@ _site/
 # Ruby Bundler
 .bundle/
 vendor/
+
+hamidcs1-security-portfolio-staged.code-workspace
